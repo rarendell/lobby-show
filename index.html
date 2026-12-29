@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>CHeKT Support lobby show</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#12161c;color:#f3f8fc;color-scheme:dark;font:500 38px/1.35 Montserrat,Arial,sans-serif;overflow:hidden;transition:background 1s}
+body.blue{background:#07abfe}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+.slide{position:absolute;inset:0;padding:90px 110px;opacity:0;visibility:hidden;transition:opacity 1s,visibility 1s}
+.slide.on{opacity:1;visibility:visible}
+h1,h2,p{margin:0}
+h2{font-size:84px;line-height:1.05;font-weight:800}
+.sub{font-size:38px;color:#bccbd8;margin-top:18px}
+.mark{position:absolute;right:110px;top:84px;height:92px}
+.foot{position:absolute;left:110px;bottom:52px;font-size:26px;color:#93a6b8}
+.b{color:#07abfe}
+.blue .foot,.slide.blue{color:#0b1118}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<main id="stage">
+
+<style>
+#welcome{background:linear-gradient(#05060f,#0b1030 55%,#1b1440 85%,#2a1846)}
+#welcome{left:-960px;right:-960px;padding:0}
+#sky{position:absolute;left:960px;top:0;width:1920px;height:1080px}
+#welcome img{position:absolute;left:1070px;top:80px;height:120px}
+#welcome div{position:absolute;left:1070px;bottom:96px;width:1700px;text-shadow:0 4px 30px #05060f,0 0 12px #05060f}
+#welcome h1{font-size:190px;line-height:1;font-weight:800;letter-spacing:-4px}
+#welcome p{font-size:70px;line-height:1.15;font-weight:700;color:#ffd76a;margin-top:26px}
+</style>
+<!-- 1. STATIC: seasonal welcome -->
+<section class="slide on" id="welcome" data-seconds="16">
+<canvas id="sky" width="1920" height="1080" aria-hidden="true"></canvas>
+<img src="logo.png" alt="CHeKT">
+<div><h1>Happy New Year!</h1><p>It’s going to be an amazing 2027!!</p></div>
+</section>
+
+<style>
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:60px;margin:62px 0 56px}
+.nums b{display:block;font-size:176px;line-height:1;font-weight:800;color:#07abfe}
+#bars{display:flex;gap:16px;height:350px}
+#bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:28px;color:#bccbd8}
+#bars i{display:block;width:100%;background:#07abfe;border-radius:8px 8px 0 0;margin:6px 0 10px;min-height:4px}
+#bars i.zero{background:#3a4654}
+#bars strong{color:#f3f8fc;font-size:34px}
+</style>
+<!-- 2. HOURLY -->
+<section class="slide" id="today" data-seconds="20">
+<h2 id="head">CHeKT Support</h2><img class="mark" src="logo.png" alt="CHeKT">
+<div class="nums"><div><b id="n1">–</b>dealer requests</div><div><b id="n2">–</b>solved the same day</div><div><b id="n3">–</b>by phone or live chat</div></div>
+<div id="bars"></div>
+<p class="foot" id="when"></p>
+</section>
+
+<style>
+#same .big{font-size:400px;line-height:.9;font-weight:800;color:#07abfe;margin:70px 0 26px;letter-spacing:-12px}
+#same .l{width:900px}
+#rings{position:absolute;right:110px;top:270px;display:grid;gap:44px}
+#rings div{display:flex;align-items:center;gap:44px;font-size:44px;font-weight:600;width:620px}
+#rings svg{width:270px;height:270px;flex:none}
+#rings text{font:800 58px Montserrat,Arial,sans-serif;fill:#f3f8fc;text-anchor:middle}
+</style>
+<!-- 3. DAILY -->
+<section class="slide" id="same" data-seconds="16">
+<h2>Most answers come the same day</h2>
+<div class="l"><p class="big" id="pct">–</p><p id="pctline"></p></div>
+<div id="rings"></div>
+<p class="foot">Last 30 days</p>
+</section>
+
+<style>
+#topics{margin-top:84px;display:grid;gap:52px}
+#topics p{font-size:50px;font-weight:700;margin-bottom:16px}
+#topics div div{display:flex;align-items:center;gap:30px;font-size:64px;font-weight:800}
+#topics i{display:block;height:92px;border-radius:0 10px 10px 0;background:#07abfe}
+#topics>div:nth-child(2) i{background:#0a86c6}#topics>div:nth-child(3) i{background:#0d6796}
+</style>
+<!-- 4. DAILY -->
+<section class="slide" id="ask" data-seconds="16">
+<h2>What dealers ask us most</h2><img class="mark" src="logo.png" alt="CHeKT">
+<div id="topics"></div>
+<p class="foot">Support requests, last 30 days</p>
+</section>
+
+<style>
+.heat{width:1200px;display:grid;grid-template-columns:182px repeat(10,1fr) 84px;gap:8px;margin-top:22px;font-size:24px;align-items:center;text-align:center}
+.heat .c{height:86px;border-radius:10px;display:grid;place-items:center;font-size:24px;font-weight:600}
+.heat .peak{outline:6px solid #fff;outline-offset:-2px}
+.heat .d{text-align:left;font-weight:700;font-size:28px}
+.heat .h{color:#bccbd8}
+.heat .t{font-weight:800;font-size:32px}
+.heat .col{height:150px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-weight:700;color:#dbe6ef}
+.heat .col i{width:100%;background:#3b566b;border-radius:8px 8px 0 0;margin-top:4px}
+.heat .col.top i{background:#07abfe}
+.density h2{font-size:78px}
+.mix{position:absolute;right:100px;top:310px;width:460px;text-align:center}
+.mix h3{margin:0 0 26px;font-size:40px;font-weight:800}
+.mix svg{width:460px;display:block}
+.mix text{font-family:Montserrat,Arial,sans-serif;text-anchor:middle}
+</style>
+<!-- 5-7. DAILY: activity density for three time ranges -->
+<section class="slide density" data-days="7" data-seconds="12">
+<h2><span class="b">Last 7 days:</span> when requests come in</h2><p class="sub"></p>
+<div class="heat"></div>
+<div class="mix"><h3>How they reach us</h3><svg viewBox="-250 -250 500 500" role="img"></svg></div>
+<p class="foot">Grid shows Monday–Friday, 8 am to 6 pm Central.</p>
+</section>
+<section class="slide density" data-days="30" data-seconds="12">
+<h2><span class="b">Last 30 days:</span> when requests come in</h2><p class="sub"></p>
+<div class="heat"></div>
+<div class="mix"><h3>How they reach us</h3><svg viewBox="-250 -250 500 500" role="img"></svg></div>
+<p class="foot">Grid shows Monday–Friday, 8 am to 6 pm Central.</p>
+</section>
+<section class="slide density" data-days="365" data-seconds="12">
+<h2><span class="b">Last 365 days:</span> when requests come in</h2><p class="sub"></p>
+<div class="heat"></div>
+<div class="mix"><h3>How they reach us</h3><svg viewBox="-250 -250 500 500" role="img"></svg></div>
+<p class="foot">Grid shows Monday–Friday, 8 am to 6 pm Central.</p>
+</section>
+
+<style>
+#stars{position:absolute;right:110px;top:150px;width:860px;display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
+#stars svg{width:100%}
+#rate h2{font-size:132px;width:800px;margin-top:150px}
+#rate p{font-size:48px;font-weight:600;width:740px;margin-top:40px}
+#rate .foot,#quote .foot{color:#0b1118;font-size:26px;font-weight:600;margin:0}
+</style>
+<!-- 6. WEEKLY OR AS NEEDED: words and ratings on slides 6-8 come from praise.json -->
+<section class="slide blue" id="rate" data-seconds="14">
+<h2 id="ratehead"></h2><p>Dealers gave our live chat team five stars almost every time.</p>
+<div id="stars"></div>
+<p class="foot" id="ratewhen"></p>
+</section>
+
+<style>
+#praise .q{font-size:92px;line-height:1.14;font-weight:800;width:1640px;margin-top:150px}
+#praise .who{font-size:46px;font-weight:700;margin-top:56px;color:#07abfe}
+#praise svg{position:absolute;right:90px;bottom:70px;width:420px;opacity:.9}
+</style>
+<!-- 7. AS NEEDED: featured quote -->
+<section class="slide" id="praise" data-seconds="14">
+<svg viewBox="0 0 100 80" aria-hidden="true"><path d="M0 0H42V40Q42 74 8 80L2 66Q20 60 20 42H0ZM56 0H98V40Q98 74 64 80L58 66Q76 60 76 42H56Z" fill="#07abfe" opacity=".22"/></svg>
+<p class="q" id="fq"></p>
+<p class="who" id="fw"></p>
+</section>
+
+<style>
+#quote h2{width:1200px}
+#quote ul{list-style:none;margin:60px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:52px 90px}
+#quote li{font-size:41px;line-height:1.28;font-weight:700}
+#quote li b{display:block;font-size:32px;font-weight:600;margin-top:16px}
+#quote .team{position:absolute;left:110px;right:110px;bottom:90px;border-top:4px solid #0b1118;padding-top:34px;font-size:42px;font-weight:600}
+</style>
+<!-- 8. AS NEEDED: more quotes -->
+<section class="slide blue" id="quote" data-seconds="20">
+<h2>In our dealers’ words</h2>
+<ul id="ql"></ul>
+<p class="team" id="team"></p>
+</section>
+</main>
+
+<style>
+#ctl{position:fixed;right:20px;bottom:20px;display:flex;gap:8px;opacity:0;transition:opacity .3s}
+#ctl.show,#ctl:focus-within{opacity:1}
+#ctl button{min-width:48px;height:48px;padding:0 16px;border:0;border-radius:8px;background:#2a3440;color:#f3f8fc;font:600 16px Montserrat,Arial,sans-serif;cursor:pointer}
+#ctl button:focus-visible{outline:3px solid #fff}
+</style>
+<nav id="ctl"><button id="prev">Back</button><button id="play">Pause</button><button id="next">Next</button><button id="full">Full screen</button></nav>
+<script>
+{
+const $=i=>document.getElementById(i),stage=$('stage'),slides=[...document.querySelectorAll('.slide')];
+const fit=()=>{const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`scale(${s}) translate(-50%,-50%)`};
+addEventListener('resize',fit);fit();
+const sky=$('sky'),cx=sky.getContext('2d'),R=(a,b)=>a+Math.random()*(b-a),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const hues=[[350,48],[28,190],[205,320],[135,55],[285,190],[48,14],[200,48]];
+let rockets=[],sparks=[],flashes=[],stars=Array.from({length:130},()=>[R(0,1920),R(0,800),R(.6,2),R(0,6)]),next=0,side=0;
+const launch=(x,y)=>rockets.push({x:x+R(-60,60),y:1090,tx:x,ty:y,v:-R(17,20),t:[]});
+const burst=(x,y)=>{
+ const [h1,h2]=hues[Math.random()*hues.length|0],kind=Math.random(),willow=kind<.2,ring=kind>.9,n=willow?200:ring?90:270,pow=R(12,17.5);
+ flashes.push({x,y,h:willow?42:h1,l:1});
+ for(let k=0;k<n;k++){const a=Math.random()*6.283,z=ring?1:Math.sqrt(1-Math.pow(R(-1,1),2)),p=pow*z*R(.9,1.04)*(willow?.85:1),inner=!ring&&!willow&&k%5<2;
+  sparks.push({x,y,vx:Math.cos(a)*p*(inner?.5:1),vy:Math.sin(a)*p*(inner?.5:1)*(ring?.7:1),h:willow?R(36,48):inner?h2:h1+R(-8,8),l:1,d:willow?R(.006,.009):R(.0085,.014),g:willow?.075:.06,k:willow?.968:.962,w:willow?2.8:R(3,4.6),n:willow?30:20,tw:Math.random()<.3,t:[]})}
+};
+const gl={},glow=h=>{const k=(Math.round(h/10)*10+360)%360;if(gl[k])return gl[k];const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),q=g.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,`hsla(${k},100%,72%,.9)`);q.addColorStop(.3,`hsla(${k},100%,58%,.3)`);q.addColorStop(1,`hsla(${k},100%,50%,0)`);g.fillStyle=q;g.fillRect(0,0,64,64);return gl[k]=c};
+const step=()=>{
+ rockets=rockets.filter(r=>{r.t.push([r.x,r.y]);if(r.t.length>14)r.t.shift();r.y+=r.v;r.x+=(r.tx-r.x)*.03;r.v*=.992;if(r.y<=r.ty){burst(r.x,r.y);return false}return true});
+ sparks=sparks.filter(s=>{s.t.push(s.x,s.y);if(s.t.length>s.n*2)s.t.splice(0,2);s.x+=s.vx;s.y+=s.vy;s.vx*=s.k;s.vy=s.vy*s.k+s.g;s.l-=s.d;return s.l>0});
+ flashes=flashes.filter(f=>(f.l-=.035)>0);
+};
+const paint=t=>{
+ cx.globalCompositeOperation='source-over';cx.clearRect(0,0,1920,1080);
+ for(const [x,y,r,p] of stars){cx.fillStyle=`rgba(220,230,255,${.35+.25*Math.sin(t/900+p)})`;cx.fillRect(x,y,r,r)}
+ cx.globalCompositeOperation='lighter';cx.lineCap='round';
+ for(const f of flashes){const g=cx.createRadialGradient(f.x,f.y,0,f.x,f.y,620);g.addColorStop(0,`hsla(${f.h},100%,75%,${.5*f.l})`);g.addColorStop(.15,`hsla(${f.h},95%,60%,${.22*f.l})`);g.addColorStop(1,`hsla(${f.h},95%,60%,0)`);cx.fillStyle=g;cx.fillRect(f.x-620,f.y-620,1240,1240)}
+ for(const r of rockets)r.t.forEach(([x,y],k)=>{cx.fillStyle=`rgba(255,205,130,${k/r.t.length*.8})`;cx.fillRect(x-2+R(-1,1),y,4,21)});
+ for(const s of sparks){const a=s.tw&&s.l<.45?Math.min(1,s.l*R(.3,3.4)):Math.min(1,s.l*2.2),q=s.t,m=q.length;if(m<4)continue;
+  const light=s.l>.82?88:62;
+  for(const [from,al,w] of [[0,.34,.6],[2*(m*.3|0),.75,1]]){cx.strokeStyle=`hsla(${s.h},100%,${light}%,${a*al})`;cx.lineWidth=s.w*w;cx.beginPath();cx.moveTo(q[from],q[from+1]);for(let k=from+2;k<m;k+=2)cx.lineTo(q[k],q[k+1]);cx.lineTo(s.x,s.y);cx.stroke()}
+  cx.fillStyle=`hsla(${s.h},100%,${light+16}%,${a})`;cx.beginPath();cx.arc(s.x,s.y,s.w*.85,0,6.283);cx.fill();
+  cx.globalAlpha=a*.55;const z=s.w*7;cx.drawImage(glow(s.h),s.x-z,s.y-z,z*2,z*2);cx.globalAlpha=1}
+};
+const spot=()=>{side=(side+1)%3;launch([R(1250,1750),R(800,1250),R(250,900)][side],[R(170,420),R(150,360),R(300,430)][side])};
+let lastT=0,acc=0;
+const frame=t=>{requestAnimationFrame(frame);const on=$('welcome').classList.contains('on');if(!on&&!sparks.length&&!rockets.length)return;
+ acc=Math.min(acc+t-lastT,60);lastT=t;if(on&&t>next){spot();if(Math.random()<.45)spot();next=t+R(380,800)}
+ let moved=false;while(acc>=16){step();acc-=16;moved=true}if(moved)paint(t)};
+burst(1480,330);burst(960,260);for(let k=0;k<26;k++)step();burst(1180,430);for(let k=0;k<12;k++)step();paint(0);
+if(!still)requestAnimationFrame(frame);
+let at=0,timer,playing=true;
+const go=n=>{slides[at].classList.remove('on');at=(n+slides.length)%slides.length;slides[at].classList.add('on');document.body.className=slides[at].classList.contains('blue')?'blue':'';arm()};
+const arm=()=>{clearTimeout(timer);if(playing)timer=setTimeout(()=>go(at+1),slides[at].dataset.seconds*1000)};
+const toggle=()=>{playing=!playing;$('play').textContent=playing?'Pause':'Play';arm()};
+$('prev').onclick=()=>go(at-1);$('next').onclick=()=>go(at+1);$('play').onclick=toggle;
+const enter=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.()?.catch(()=>{})};
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():enter();
+stage.addEventListener('click',enter);
+addEventListener('keydown',e=>{const b=e.target.tagName==='BUTTON';if(e.key==='Enter'&&!b)enter();if(e.key==='ArrowRight')go(at+1);if(e.key==='ArrowLeft')go(at-1);if(e.key===' '&&!b)toggle()});
+let hide;addEventListener('pointermove',()=>{$('ctl').classList.add('show');document.body.style.cursor='';clearTimeout(hide);hide=setTimeout(()=>{$('ctl').classList.remove('show');document.body.style.cursor='none'},3000)});
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const hr=h=>(h%12||12)+(h<12?' am':' pm'),dayName=k=>new Date(k+'T12:00:00').toLocaleDateString('en-US',{weekday:'long'});
+const names={'Configuration / Settings':'Setup and settings','Usage Question':'How do I…?','Account Management':'Account changes','Access or Permissions':'Logins and access','New Dealer Signup':'New dealer signups','Billing / Admin':'Billing','Onboarding / Setup':'Onboarding'};
+const draw=d=>{
+ const since=n=>{const t=new Date(d.today.date+'T12:00:00Z');t.setUTCDate(t.getUTCDate()-n);return t.toISOString().slice(0,10)},year=Object.entries(d.days).sort((a,b)=>a[0]<b[0]?-1:1),list=year.filter(([k])=>k>=since(30)&&k<d.today.date),wk=k=>{const n=new Date(k+'T12:00:00').getDay();return n>0&&n<6};
+ const last=[...list].reverse().find(([k,v])=>wk(k)&&v.opened>4)||list.at(-1);
+ const live=d.today.opened>4,v=live?d.today:last[1];
+ $('head').textContent=live?'Support today':`Support on ${dayName(last[0])}`;
+ $('n1').textContent=v.opened;$('n2').textContent=v.resolved;$('n3').textContent=(v.channels.Phone?.[0]||0)+(v.channels.Chat?.[0]||0);
+ let lo=8,hi=17;v.by_hour.forEach((n,h)=>{if(n){lo=Math.min(lo,h);hi=Math.max(hi,h)}});
+ const max=Math.max(1,...v.by_hour);
+ $('bars').replaceChildren(...v.by_hour.slice(lo,hi+1).map((n,k)=>{const b=el('div'),i=el('i',null,n?'':'zero');i.style.height=n/max*240+'px';b.append(el('strong',n||''),i,el('span',hr(lo+k)));return b}));
+ $('when').textContent='Requests by hour, Central time. Updated '+new Date(d.updated_at).toLocaleString('en-US',{timeZone:'America/Chicago',weekday:'long',hour:'numeric',minute:'2-digit'})+'.';
+ let n=0,r=0;const ch={},tp={};
+ for(const [k,x] of list){n+=x.opened;r+=x.resolved;for(const [c,[a,b]] of Object.entries(x.channels)){const o=ch[c]??=[0,0];o[0]+=a;o[1]+=b}for(const [t,c] of Object.entries(x.topics))tp[t]=(tp[t]||0)+c;}
+ $('pct').textContent=Math.round(100*r/n)+'%';$('pctline').textContent=`of ${n.toLocaleString('en-US')} dealer requests were solved the day they came in.`;
+ $('rings').replaceChildren(...[['Chat','Live chat'],['Phone','Phone calls']].map(([c,label])=>{const [a,b]=ch[c]||[1,0],p=Math.round(100*b/a),L=2*Math.PI*85,w=el('div');w.innerHTML=`<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="85" fill="none" stroke="#2a3440" stroke-width="22"/><circle cx="100" cy="100" r="85" fill="none" stroke="#07abfe" stroke-width="22" stroke-dasharray="${L*p/100} ${L}" transform="rotate(-90 100 100)"/><text x="100" y="120" style="font-size:52px">${p}%</text></svg>`;w.append(el('span',label));return w}));
+ const top=Object.entries(tp).filter(([t])=>names[t]).sort((a,b)=>b[1]-a[1]).slice(0,3);
+ $('topics').replaceChildren(...top.map(([t,c])=>{const w=el('div'),row=el('div'),i=el('i');i.style.width=c/top[0][1]*1450+'px';row.append(i,el('span',c));w.append(el('p',names[t]),row);return w}));
+ document.querySelectorAll('.density').forEach(box=>{
+ const svg=box.querySelector('svg'),hm={},ch={};
+ for(const [k,x] of year){if(k<since(+box.dataset.days)||k>=d.today.date)continue;for(const [c,[a]] of Object.entries(x.channels))(ch[c]??=[0])[0]+=a;if(wk(k)){const g=new Date(k+'T12:00:00').getDay();hm[g]??=Array(24).fill(0);x.by_hour.forEach((c,h)=>hm[g][h]+=c)}}
+ const hs=[8,9,10,11,12,13,14,15,16,17],days=['Monday','Tuesday','Wednesday','Thursday','Friday'],at2=(g,h)=>hm[g]?.[h]||0;
+ let hot=0,pk=[1,8];days.forEach((_,k)=>hs.forEach(h=>{if(at2(k+1,h)>hot){hot=at2(k+1,h);pk=[k+1,h]}}));hot=hot||1;
+ const cols=hs.map(h=>days.reduce((a,_,k)=>a+at2(k+1,h),0)),cm=Math.max(1,...cols),best=hs[cols.indexOf(cm)];
+ const say=h=>h===12?'noon':hr(h),one=days.reduce((a,_,k)=>a+hs.filter(h=>at2(k+1,h)===hot).length,0)===1,rows=days.map((_,k)=>hs.reduce((a,h)=>a+at2(k+1,h),0));
+ box.querySelector('.sub').textContent=`The busiest hour of the day starts at ${say(best)}. `+(one?`The peak is ${days[pk[0]-1]} at ${say(pk[1])}.`:`${days[rows.indexOf(Math.max(...rows))]} was the busiest day.`);
+ const cells=[el('span')];
+ cols.forEach(n=>{const w=el('div',null,'col'+(n===cm?' top':'')),i=el('i');i.style.height=n/cm*104+'px';w.append(el('span',n),i);cells.push(w)});cells.push(el('span'),el('span'));
+ hs.forEach(h=>cells.push(el('span',hr(h),'h')));cells.push(el('span','Total','h'));
+ days.forEach((nm,k)=>{cells.push(el('span',nm,'d'));hs.forEach(h=>{const n=at2(k+1,h),q=n/hot,i=el('span',n||'','c'+(n===hot?' peak':''));i.style.background=`rgb(${[[27,7],[35,171],[45,254]].map(([a,b])=>Math.round(a+(b-a)*(.06+.94*q))).join()})`;i.style.color=q>.72?'#0b1118':'#f3f8fc';cells.push(i)});cells.push(el('span',hs.reduce((a,h)=>a+at2(k+1,h),0),'t'))});
+ box.querySelector('.heat').replaceChildren(...cells);
+ const parts=[['Phone','#07abfe','#0b1118'],['Chat','#f3f8fc','#0b1118'],['Email','#0d6796','#f3f8fc']].map(p=>[...p,ch[p[0]]?.[0]||0]),all=parts.reduce((a,p)=>a+p[3],0)||1;
+ const pct=parts.map(p=>Math.floor(100*p[3]/all));parts.map((p,k)=>[100*p[3]/all-pct[k],k]).sort((a,b)=>b[0]-a[0]).slice(0,100-pct.reduce((a,b)=>a+b,0)).forEach(([,k])=>pct[k]++);
+ let ang=-Math.PI/2,pie='';parts.forEach(([nm,bg,fg,n],k)=>{const w=Math.min(n/all,.9999)*2*Math.PI,b=ang+w,m=ang+w/2,P=(q,z)=>`${(z*Math.cos(q)).toFixed(1)} ${(z*Math.sin(q)).toFixed(1)}`,X=150*Math.cos(m),Y=150*Math.sin(m);
+  if(n)pie+=`<path d="M0 0L${P(ang,245)}A245 245 0 ${w>Math.PI?1:0} 1 ${P(b,245)}Z" fill="${bg}" stroke="#12161c" stroke-width="6"/><text x="${X}" y="${Y}" fill="${fg}" font-size="54" font-weight="800">${pct[k]}%</text><text x="${X}" y="${Y+38}" fill="${fg}" font-size="31" font-weight="700">${nm}</text>`;ang=b});
+ svg.innerHTML=pie;svg.setAttribute('aria-label',parts.map((p,k)=>`${p[0]} ${pct[k]}%`).join(', '));
+ });
+};
+const praise=d=>{
+ const {five,total,when}=d.rating;
+ $('ratehead').textContent=`${five} of ${total} chats rated five stars`;$('ratewhen').textContent=when;
+ $('stars').innerHTML=Array.from({length:Math.min(36,+total)},(_,k)=>`<svg viewBox="0 0 24 24"><path d="M12 1.5l3.2 6.7 7.3 1-5.3 5.1 1.3 7.3L12 18.1l-6.5 3.5 1.3-7.3L1.5 9.2l7.3-1z" fill="${k<Math.round(five/total*Math.min(36,total))?'#fff':'none'}" stroke="#fff" stroke-width="1"/></svg>`).join('');
+ $('fq').textContent=`“${d.featured.text}”`;$('fw').textContent=d.featured.who;
+ $('ql').replaceChildren(...d.quotes.slice(0,4).map(q=>{const l=el('li',`“${q.text}”`);l.append(el('b',q.who));return l}));
+ $('team').textContent=d.team;
+};
+const get=async(f,use)=>{try{const r=await fetch(f+'?t='+Date.now(),{cache:'no-store'});if(r.ok)use(await r.json())}catch(e){console.log(f,e)}};
+const load=()=>{get('data.json',draw);get('praise.json',praise)};
+load();setInterval(load,300000);
+// Reload the page by itself when the slides (this file) change on the server.
+let mine=null;const check=async()=>{try{const r=await fetch('index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text();if(!t.includes('id="stage"'))return;if(mine===null)mine=t;else if(t!==mine)location.replace(location.pathname+'?v='+Date.now())}catch(e){}};
+check();setInterval(check,600000);
+arm();
+}
+</script></body></html>
