@@ -2,14 +2,15 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>CHeKT Support lobby show</title>
 <meta name="robots" content="noindex">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap">
 <style>
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:#12161c;color:#f3f8fc;color-scheme:dark;font:500 38px/1.35 Montserrat,Arial,sans-serif;overflow:hidden;transition:background 1s}
 body.blue{background:#07abfe}
-#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+#screen{position:fixed;left:0;top:0;width:100%;height:100%;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
 .slide{position:absolute;inset:0;padding:90px 110px;opacity:0;visibility:hidden;transition:opacity 1s,visibility 1s}
 .slide.on{opacity:1;visibility:visible}
 h1,h2,p{margin:0}
@@ -21,7 +22,7 @@ h2{font-size:84px;line-height:1.05;font-weight:800}
 .blue .foot,.slide.blue{color:#0b1118}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-<main id="stage">
+<div id="screen"><main id="stage">
 
 <style>
 #welcome{background:linear-gradient(#05060f,#0b1030 55%,#1b1440 85%,#2a1846)}
@@ -161,7 +162,7 @@ h2{font-size:84px;line-height:1.05;font-weight:800}
 <ul id="ql"></ul>
 <p class="team" id="team"></p>
 </section>
-</main>
+</main></div>
 
 <style>
 #ctl{position:fixed;right:20px;bottom:20px;display:flex;gap:8px;opacity:0;transition:opacity .3s}
@@ -173,7 +174,9 @@ h2{font-size:84px;line-height:1.05;font-weight:800}
 <script>
 {
 const $=i=>document.getElementById(i),stage=$('stage'),slides=[...document.querySelectorAll('.slide')];
-const fit=()=>{const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`scale(${s}) translate(-50%,-50%)`};
+// Measure the real screen area, not innerWidth: Android TV browsers report innerWidth wrongly.
+const fit=()=>{const e=document.documentElement,w=e.clientWidth,h=e.clientHeight,s=Math.min(w/1920,h/1080);stage.style.transform=`translate(${(w-1920*s)/2}px,${(h-1080*s)/2}px) scale(${s})`};
+new ResizeObserver(()=>fit()).observe(document.documentElement);setInterval(fit,5000);
 addEventListener('resize',fit);fit();
 const sky=$('sky'),cx=sky.getContext('2d'),R=(a,b)=>a+Math.random()*(b-a),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const hues=[[350,48],[28,190],[205,320],[135,55],[285,190],[48,14],[200,48]];
